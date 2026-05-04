@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("POSTGRES_URL")
+}
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  passwordHash String
+  role         String     @default("admin")
+  createdAt    DateTime   @default(now())
+  auditLogs    AuditLog[]
+  filters      SavedFilter[]
+}
+
+model RedisConnection {
+  id        String   @id @default(cuid())
+  name      String
+  url       String
+  active    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
+  action      String
+  queueName   String?
+  jobId       String?
+  payloadJson Json?
+  createdAt   DateTime @default(now())
+}
+
+model SavedFilter {
+  id         String @id @default(cuid())
+  userId     String
+  user       User   @relation(fields: [userId], references: [id])
+  name       String
+  queueName  String
+  filterJson Json
+  createdAt  DateTime @default(now())
+}
+
+model JobSnapshot {
+  id          String   @id @default(cuid())
+  queueName   String
+  jobId       String
+  state       String
+  payloadJson Json?
+  attempts    Int
+  timestamp   DateTime @default(now())
+
+  @@index([queueName, jobId])
+}
+
+model QueueSnapshot {
+  id        String   @id @default(cuid())
+  queueName String
+  counts    Json
+  createdAt DateTime @default(now())
+
+  @@index([queueName, createdAt])
+}

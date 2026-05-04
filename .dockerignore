@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.git
+.github
+.codex
+.sixth
+.pnpm-store
+node_modules
+apps/*/dist
+dist
+coverage
+*.log

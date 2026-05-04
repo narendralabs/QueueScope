@@ -1,0 +1,33 @@
+{
+  "name": "queuescope",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Self-hosted BullMQ observability and control panel",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @queuescope/api --filter @queuescope/web dev",
+    "dev:api": "pnpm --filter @queuescope/api dev",
+    "dev:web": "pnpm --filter @queuescope/web dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "test": "pnpm test:unit && node scripts/check-release.mjs",
+    "test:unit": "node --import tsx --test apps/api/src/**/*.test.ts",
+    "check": "pnpm lint && pnpm build && pnpm test"
+  },
+  "keywords": [
+    "bullmq",
+    "redis",
+    "nestjs",
+    "react",
+    "observability",
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "packageManager": "pnpm@9.0.0",
+  "dependencies": {
+    "zod": "^4.4.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "@queuescope/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "prisma:generate": "sh -c 'set -a; [ -f ../../.env ] && . ../../.env; set +a; prisma generate'",
+    "prisma:migrate": "sh -c 'set -a; [ -f ../../.env ] && . ../../.env; set +a; prisma migrate dev'",
+    "prisma:push": "sh -c 'set -a; [ -f ../../.env ] && . ../../.env; set +a; prisma db push'",
+    "seed": "tsx prisma/seed.ts",
+    "demo:queue": "tsx scripts/seed-demo-queue.ts"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.9",
+    "@nestjs/core": "^11.1.9",
+    "@nestjs/jwt": "^11.0.2",
+    "@nestjs/platform-express": "^11.1.9",
+    "@prisma/client": "^6.19.0",
+    "@queuescope/schemas": "workspace:*",
+    "bcryptjs": "^3.0.3",
+    "bullmq": "^5.68.1",
+    "ioredis": "^5.8.2",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "^4.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "prisma": "^6.19.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  }
+}

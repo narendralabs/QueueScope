@@ -1,0 +1,74 @@
+services:
+  api:
+    image: node:22-alpine
+    container_name: queuescope-api
+    working_dir: /app
+    command: sh -c "corepack enable && pnpm install --frozen-lockfile && pnpm --filter @queuescope/api prisma:generate && pnpm --filter @queuescope/api prisma:push && pnpm --filter @queuescope/api seed && pnpm --filter @queuescope/api dev"
+    environment:
+      API_PORT: 4000
+      REDIS_URL: redis://redis:6379
+      BULLMQ_PREFIX: bull
+      POSTGRES_URL: postgresql://postgres:postgres@postgres:5432/queuescope
+      JWT_SECRET: change-me-only-for-local-dev
+      READ_ONLY_MODE: "false"
+      SEED_USER_EMAIL: admin@queuescope.local
+      SEED_USER_PASSWORD: queuescope
+    ports:
+      - "4000:4000"
+    volumes:
+      - .:/app
+      - queuescope-api-node-modules:/app/node_modules
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+  web:
+    image: node:22-alpine
+    container_name: queuescope-web
+    working_dir: /app
+    command: sh -c "corepack enable && pnpm install --frozen-lockfile && pnpm --filter @queuescope/web dev"
+    environment:
+      WEB_PORT: 5173
+      API_URL: http://api:4000
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - queuescope-web-node-modules:/app/node_modules
+    depends_on:
+      - api
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: queuescope-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: queuescope
+    ports:
+      - "5433:5432"
+    volumes:
+      - queuescope-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d queuescope"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: queuescope-redis
+    ports:
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  queuescope-postgres:
+  queuescope-api-node-modules:
+  queuescope-web-node-modules:

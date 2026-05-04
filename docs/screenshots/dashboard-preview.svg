@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
+  <title id="title">QueueScope dashboard preview</title>
+  <desc id="desc">A preview of the QueueScope BullMQ dashboard with queues, metrics, a jobs table, and a job detail drawer.</desc>
+  <rect width="1280" height="760" fill="#f4f1ea"/>
+  <rect x="28" y="28" width="1224" height="704" rx="12" fill="#14161b"/>
+  <rect x="28" y="28" width="296" height="704" rx="12" fill="#1d222b"/>
+  <rect x="324" y="28" width="928" height="704" rx="12" fill="#f8f7f3"/>
+  <text x="74" y="82" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="700">QueueScope</text>
+  <text x="76" y="112" fill="#aeb7c8" font-family="Inter, Arial, sans-serif" font-size="15">BullMQ operations console</text>
+  <rect x="62" y="152" width="226" height="68" rx="8" fill="#2a303b"/>
+  <text x="82" y="181" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700">Local Redis</text>
+  <text x="82" y="204" fill="#aeb7c8" font-family="Inter, Arial, sans-serif" font-size="13">redis://localhost:6379</text>
+  <text x="68" y="266" fill="#aeb7c8" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">QUEUES</text>
+  <rect x="62" y="292" width="226" height="50" rx="8" fill="#2f8f74"/>
+  <text x="82" y="323" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700">email</text>
+  <text x="258" y="323" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">3</text>
+  <rect x="62" y="354" width="226" height="50" rx="8" fill="#2a303b"/>
+  <text x="82" y="385" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700">billing</text>
+  <text x="258" y="385" fill="#ffcf6b" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">1</text>
+  <rect x="62" y="468" width="226" height="204" rx="8" fill="#2a303b"/>
+  <text x="82" y="500" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">AUDIT</text>
+  <text x="82" y="540" fill="#d6dbe4" font-family="Inter, Arial, sans-serif" font-size="14">RETRY JOB #1042</text>
+  <text x="82" y="574" fill="#d6dbe4" font-family="Inter, Arial, sans-serif" font-size="14">PAUSE QUEUE</text>
+  <text x="82" y="608" fill="#d6dbe4" font-family="Inter, Arial, sans-serif" font-size="14">REMOVE JOB #991</text>
+  <text x="374" y="86" fill="#6f7785" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">ACTIVE QUEUE</text>
+  <text x="374" y="126" fill="#1f2937" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="800">email</text>
+  <rect x="962" y="72" width="96" height="44" rx="8" fill="#ffffff" stroke="#d9d6cc"/>
+  <text x="1010" y="100" fill="#1f2937" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Pause</text>
+  <rect x="1070" y="72" width="108" height="44" rx="8" fill="#ffffff" stroke="#d9d6cc"/>
+  <text x="1124" y="100" fill="#1f2937" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Resume</text>
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="374" y="172" width="122" height="72" rx="8" fill="#ffffff" stroke="#dedbd3"/>
+    <text x="394" y="202" fill="#6f7785" font-size="13">Waiting</text>
+    <text x="394" y="230" fill="#1f2937" font-size="24" font-weight="800">14</text>
+    <rect x="512" y="172" width="122" height="72" rx="8" fill="#ffffff" stroke="#dedbd3"/>
+    <text x="532" y="202" fill="#6f7785" font-size="13">Active</text>
+    <text x="532" y="230" fill="#1f2937" font-size="24" font-weight="800">2</text>
+    <rect x="650" y="172" width="122" height="72" rx="8" fill="#ffffff" stroke="#dedbd3"/>
+    <text x="670" y="202" fill="#6f7785" font-size="13">Failed</text>
+    <text x="670" y="230" fill="#c53d3d" font-size="24" font-weight="800">3</text>
+    <rect x="788" y="172" width="122" height="72" rx="8" fill="#ffffff" stroke="#dedbd3"/>
+    <text x="808" y="202" fill="#6f7785" font-size="13">Delayed</text>
+    <text x="808" y="230" fill="#1f2937" font-size="24" font-weight="800">8</text>
+  </g>
+  <rect x="374" y="286" width="560" height="390" rx="8" fill="#ffffff" stroke="#dedbd3"/>
+  <rect x="400" y="314" width="74" height="34" rx="17" fill="#1f2937"/>
+  <text x="437" y="336" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">failed</text>
+  <rect x="486" y="314" width="84" height="34" rx="17" fill="#f1f0ea"/>
+  <text x="528" y="336" fill="#1f2937" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">waiting</text>
+  <rect x="400" y="382" width="506" height="1" fill="#e7e4dc"/>
+  <text x="400" y="416" fill="#1f2937" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800">#1042</text>
+  <text x="500" y="416" fill="#6f7785" font-family="Inter, Arial, sans-serif" font-size="15">send-welcome-email</text>
+  <text x="834" y="416" fill="#c53d3d" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">failed</text>
+  <rect x="400" y="448" width="506" height="1" fill="#e7e4dc"/>
+  <text x="400" y="482" fill="#1f2937" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800">#1041</text>
+  <text x="500" y="482" fill="#6f7785" font-family="Inter, Arial, sans-serif" font-size="15">sync-profile</text>
+  <text x="834" y="482" fill="#c53d3d" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">failed</text>
+  <rect x="400" y="514" width="506" height="1" fill="#e7e4dc"/>
+  <text x="400" y="548" fill="#1f2937" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800">#1039</text>
+  <text x="500" y="548" fill="#6f7785" font-family="Inter, Arial, sans-serif" font-size="15">invoice-reminder</text>
+  <text x="834" y="548" fill="#c53d3d" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">failed</text>
+  <rect x="966" y="286" width="212" height="390" rx="8" fill="#ffffff" stroke="#dedbd3"/>
+  <text x="994" y="326" fill="#6f7785" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">JOB DETAIL</text>
+  <text x="994" y="364" fill="#1f2937" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="800">#1042</text>
+  <rect x="994" y="392" width="72" height="36" rx="8" fill="#1f2937"/>
+  <text x="1030" y="416" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Retry</text>
+  <rect x="1078" y="392" width="72" height="36" rx="8" fill="#f1f0ea"/>
+  <text x="1114" y="416" fill="#1f2937" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Remove</text>
+  <rect x="994" y="464" width="156" height="150" rx="8" fill="#f6f5ef"/>
+  <text x="1014" y="496" fill="#1f2937" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Payload</text>
+  <text x="1014" y="528" fill="#6f7785" font-family="Menlo, Consolas, monospace" font-size="12">{ "email":</text>
+  <text x="1014" y="552" fill="#6f7785" font-family="Menlo, Consolas, monospace" font-size="12">  "user@app.io"</text>
+  <text x="1014" y="576" fill="#6f7785" font-family="Menlo, Consolas, monospace" font-size="12">}</text>
+</svg>
